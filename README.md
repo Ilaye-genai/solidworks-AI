@@ -70,7 +70,7 @@ Reading the diagram, step by step:
 Do every step on the computer that has SOLIDWORKS. If that is a cloud VM, do all of it inside the VM, including opening the browser.
 
 1. Install SOLIDWORKS from the link above, then open it once so it is signed in and activated.
-2. Get this repo: `git clone https://github.com/Ilaye-genai/design-agent`, then open Command Prompt or PowerShell in the repo folder (the one that contains `src`).
+2. Get this repo: `git clone https://github.com/Ilaye-genai/solidworks-AI`, then open Command Prompt or PowerShell in the repo folder (the one that contains `src`).
 3. Create an environment and install the packages:
    - `python -m venv venv`
    - `venv\Scripts\activate`
