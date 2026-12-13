@@ -4,9 +4,22 @@ An AI agent that designs 3D parts in SOLIDWORKS on its own. You describe a part 
 
 Hackathon track: Open Track. Demo video: `https://www.youtube.com/watch?v=3skrQ1B4AmY`. More detail: `AGENT.md` (models and stack) and `SAFETY.md` (guardrails, kill switch, audit trail).
 
+## Two versions: local SOLIDWORKS and web-based CAD
+
+This project is the **Windows desktop version** of the agent. It uses Python and PyWin32/COM automation to control the SOLIDWORKS application directly. Because SOLIDWORKS is Windows-only, this version must run on a Windows computer or a Windows cloud VM with SOLIDWORKS installed. I could not afford a Windows sandbox for deployment, so this version is intended to run locally (or on your own Windows machine/VM), rather than as a publicly hosted web application.
+
+There is also a separate **web-based version** that runs in Linux-compatible cloud sandboxes and does not require SOLIDWORKS to be installed on the server:
+
+- **Web version repository:** [autonomous-solidworks-agent](https://github.com/Ilaye-genai/autonomous-solidworks-agent)
+- **CAD generation:** The agent writes and executes CadQuery code inside an isolated Daytona sandbox.
+- **Web preview:** Generated geometry is rendered in the browser using Three.js, where you can inspect the model and its components.
+- **Download and continue in SOLIDWORKS:** The web version exports CAD files, including STEP, which you can download and open or preview in SOLIDWORKS on a Windows computer.
+
+The two versions share the same overall goal—turning natural-language design requests into 3D CAD models—but use different execution environments. The local version builds directly inside SOLIDWORKS; the web version builds with CadQuery in a Linux sandbox and provides browser-based 3D inspection.
+
 ## How it works
 
-Everything runs on **one Windows computer**: the chat page you use in the browser, the agent, and SOLIDWORKS. This can be your own PC or, better for long jobs, a cloud VM (see "Why use a VM" below). The only things that leave the computer are model calls (OpenRouter) and traces (LangSmith).
+Everything in **this local version** runs on **one Windows computer**: the chat page you use in the browser, the agent, and SOLIDWORKS. This can be your own PC or, better for long jobs, a cloud VM (see "Why use a VM" below). The only things that leave the computer are model calls (OpenRouter) and traces (LangSmith).
 
 The agent follows the **evaluator-optimizer** pattern (described in Anthropic's "Building effective agents"): a generator builds, an evaluator accepts or sends it back with feedback.
 
@@ -167,10 +180,9 @@ repo folder/
 
 - SOLIDWORKS is needed to run a design from start to finish. See `https://www.youtube.com/watch?v=3skrQ1B4AmY` (a recorded run) and the demo video.
 - More complicated designs take longer time and burn more tokens.
-- The critic judges from pictures plus the bounding box and volume, so it cannot check fine dimensions. However, explicitly telling the generator agent about your design does the work on in most cases. 
+- The critic judges from pictures plus the bounding box and volume, so it cannot check fine dimensions. However, explicitly telling the generator agent about your design does the work on in most cases.
 - Built and tested for single parts, not assemblies.
 - Design quality depends on the model. Weaker models may require more time to complete a design
-  
 
 ## License
 
